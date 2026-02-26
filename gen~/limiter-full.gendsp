@@ -1,0 +1,119 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "annotation": "gain reduction in dB",
+                    "id": "obj-6",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 776.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 3"
+                }
+            },
+            {
+                "box": {
+                    "annotation": "right output",
+                    "id": "obj-3",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 413.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 2"
+                }
+            },
+            {
+                "box": {
+                    "annotation": "right input",
+                    "id": "obj-2",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 776.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 2"
+                }
+            },
+            {
+                "box": {
+                    "code": "// --- Look-Ahead Peak Limiter ---\n// in 1: left input\n// in 2: right input\n// out 1: left output\n// out 2: right output\n// out 3: gain reduction in dB\n\nParam ceiling_db(-1, min=-18, max=0);       // Output ceiling in dBFS\nParam release_ms(100, min=10, max=500);\nParam drive_db(0, min=0, max=24);          // Input gain (loudness push)\n\n// Look-ahead: 5ms delay\n// At 48kHz = 240 samples, at 44.1kHz = 221 samples\n// Use a fixed size that works for common rates\nData delay_L(512);   // Delay buffer left\nData delay_R(512);   // Delay buffer right\n\nHistory write_pos(0);\nHistory current_gain(1);\n\n// Look-ahead in samples\nla_samples = ceil(0.005 * samplerate);  // 5ms\nla_samples = min(la_samples, 511);       // Clamp to buffer size\n\n// Input with drive\ndrive_lin = pow(10, drive_db / 20);\nL = in1 * drive_lin;\nR = in2 * drive_lin;\n\n// Ceiling in linear\nceiling = pow(10, ceiling_db / 20);\n\n// Release coefficient\nrel = exp(-1 / (release_ms * 0.001 * samplerate));\n\n// Write current input to delay buffers\npoke(delay_L, L, write_pos);\npoke(delay_R, R, write_pos);\n\n// Read delayed output (look-ahead samples behind)\nread_pos = write_pos - la_samples;\nread_pos = read_pos < 0 ? read_pos + 512 : read_pos;\ndelayed_L = peek(delay_L, read_pos, 0, channels=1);\ndelayed_R = peek(delay_R, read_pos, 0, channels=1);\n\n// Peak detection on current (non-delayed) input\npeak = max(abs(L), abs(R));\n\n// Required gain to bring peak under ceiling\ntarget_gain = peak > ceiling ? ceiling / peak : 1;\n\n// Gain envelope: instant attack, smooth release\nif (target_gain < current_gain) {\n    // Attack: ramp down over look-ahead period\n    current_gain = current_gain + (target_gain - current_gain) / max(la_samples, 1);\n} else {\n    // Release: exponential return to unity\n    current_gain = rel * current_gain + (1 - rel) * target_gain;\n}\ncurrent_gain = max(current_gain, 0.0001);  // Safety floor\n\n// Apply gain to delayed signal\nout1 = delayed_L * current_gain;\nout2 = delayed_R * current_gain;\n\n// Gain reduction metering (positive dB)\nout3 = -20 * log10(max(current_gain, 0.0001));\n\n// Advance write position\nwrite_pos = (write_pos + 1) % 512;",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 2,
+                    "numoutlets": 3,
+                    "outlettype": [ "", "", "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "annotation": "left input",
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "annotation": "left output",
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 1 ],
+                    "source": [ "obj-2", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-3", 0 ],
+                    "source": [ "obj-5", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-6", 0 ],
+                    "source": [ "obj-5", 2 ]
+                }
+            }
+        ]
+    }
+}

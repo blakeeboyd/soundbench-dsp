@@ -1,0 +1,1557 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "rnbo",
+        "rect": [ 1068.0, 148.0, 1000.0, 780.0 ],
+        "default_fontname": "Lato",
+        "title": "untitled",
+        "boxes": [
+            {
+                "box": {
+                    "id": "obj-11",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 285.0, 84.0, 76.0, 23.0 ],
+                    "rnbo_classname": "inport",
+                    "rnbo_extra_attributes": {
+                        "meta": ""
+                    },
+                    "rnbo_serial": 3,
+                    "rnbo_uniqueid": "inport_obj-11",
+                    "text": "inport hpf_Q"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-12",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 285.0, 116.0, 205.0, 23.0 ],
+                    "rnbo_classname": "param",
+                    "rnbo_extra_attributes": {
+                        "meta": "",
+                        "preset": 1,
+                        "displayname": "",
+                        "order": "0",
+                        "exponent": 1.0,
+                        "enum": "",
+                        "displayorder": "-",
+                        "fromnormalized": "",
+                        "ctlin": -1.0,
+                        "tonormalized": "",
+                        "steps": 0.0,
+                        "unit": "",
+                        "sendinit": 1
+                    },
+                    "rnbo_serial": 7,
+                    "rnbo_uniqueid": "hpf_Q",
+                    "rnboinfo": {
+                        "needsInstanceInfo": 1,
+                        "argnames": {
+                            "value": {
+                                "attrOrProp": 1,
+                                "digest": "Parameter value",
+                                "defaultarg": 2,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 1,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "inlet": 1,
+                                "type": "number",
+                                "defaultValue": "0.707"
+                            },
+                            "normalizedvalue": {
+                                "attrOrProp": 1,
+                                "digest": "Set value normalized. ",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "inlet": 1,
+                                "type": "number"
+                            },
+                            "reset": {
+                                "attrOrProp": 1,
+                                "digest": "Reset param to initial value",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bang"
+                            },
+                            "normalized": {
+                                "attrOrProp": 1,
+                                "digest": "Normalized parameter value.",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "outlet": 1,
+                                "type": "number"
+                            },
+                            "name": {
+                                "attrOrProp": 2,
+                                "digest": "Name of the parameter",
+                                "defaultarg": 1,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "Parameter Name",
+                                "mandatory": 1
+                            },
+                            "enum": {
+                                "attrOrProp": 2,
+                                "digest": "Use an enumerated output",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "list",
+                                "label": "Enum Values",
+                                "displayorder": 6
+                            },
+                            "minimum": {
+                                "attrOrProp": 2,
+                                "digest": "Minimum value",
+                                "isalias": 0,
+                                "aliases": [ "min" ],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0",
+                                "label": "Minimum",
+                                "displayorder": 1
+                            },
+                            "min": {
+                                "attrOrProp": 2,
+                                "digest": "Minimum value",
+                                "isalias": 1,
+                                "aliasOf": "minimum",
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0",
+                                "label": "Minimum",
+                                "displayorder": 1
+                            },
+                            "maximum": {
+                                "attrOrProp": 2,
+                                "digest": "Maximum value",
+                                "isalias": 0,
+                                "aliases": [ "max" ],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1",
+                                "label": "Maximum",
+                                "displayorder": 2
+                            },
+                            "max": {
+                                "attrOrProp": 2,
+                                "digest": "Maximum value",
+                                "isalias": 1,
+                                "aliasOf": "maximum",
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1",
+                                "label": "Maximum",
+                                "displayorder": 2
+                            },
+                            "exponent": {
+                                "attrOrProp": 2,
+                                "digest": "Scale values exponentially",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1",
+                                "label": "Exponent",
+                                "displayorder": 7
+                            },
+                            "steps": {
+                                "attrOrProp": 2,
+                                "digest": "Divide the output into a number of discrete steps",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0",
+                                "label": "Steps",
+                                "displayorder": 8
+                            },
+                            "displayName": {
+                                "attrOrProp": 2,
+                                "digest": "DEPRECATED: Use the lower case 'displayname' instead",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 1,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "Display Name"
+                            },
+                            "displayname": {
+                                "attrOrProp": 2,
+                                "digest": "A more readable name for the parameter in an external RNBO target",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Display Name",
+                                "displayorder": 14
+                            },
+                            "unit": {
+                                "attrOrProp": 2,
+                                "digest": "A symbol to describe the unit of the parameter in an external RNBO target",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Unit",
+                                "displayorder": 15
+                            },
+                            "tonormalized": {
+                                "attrOrProp": 2,
+                                "digest": "Converts a real parameter value to its normalized form",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "To Normalized Expression",
+                                "displayorder": 10
+                            },
+                            "fromnormalized": {
+                                "attrOrProp": 2,
+                                "digest": "Converts a normalized parameter into its actual parameter value",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "From Normalized Expression",
+                                "displayorder": 9
+                            },
+                            "order": {
+                                "attrOrProp": 2,
+                                "digest": "Order in which initial parameter values will be sent out on patcher load. The order can be numeric or symbolic ('first' and 'last')",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "0",
+                                "label": "Restore Order",
+                                "displayorder": 12
+                            },
+                            "displayorder": {
+                                "attrOrProp": 2,
+                                "digest": "Order in which parameters will show up in a list of all parameters. The order can be numeric or symbolic ('first' and 'last')",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "-",
+                                "label": "Display Order",
+                                "displayorder": 13
+                            },
+                            "sendinit": {
+                                "attrOrProp": 2,
+                                "digest": "Send initial value",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "true",
+                                "label": "Send Init",
+                                "displayorder": 4
+                            },
+                            "ctlin": {
+                                "attrOrProp": 2,
+                                "digest": "MIDI controller number to control this parameter.",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "-1",
+                                "label": "MIDI Controller Number.",
+                                "displayorder": 16
+                            },
+                            "meta": {
+                                "attrOrProp": 2,
+                                "digest": "A JSON formatted string containing metadata for use by the exported code",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Metadata",
+                                "displayorder": 17
+                            },
+                            "nopreset": {
+                                "attrOrProp": 2,
+                                "digest": "Do not add this value to the preset [DEPRECATED - USE @preset 0 instead].",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 1,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "false"
+                            },
+                            "preset": {
+                                "attrOrProp": 2,
+                                "digest": "Add this value to the preset.",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "true",
+                                "label": "Include In Preset",
+                                "displayorder": 11
+                            }
+                        },
+                        "inputs": [
+                            {
+                                "name": "value",
+                                "type": "number",
+                                "digest": "Parameter value",
+                                "defaultarg": 2,
+                                "hot": 1,
+                                "docked": 0
+                            },
+                            {
+                                "name": "normalizedvalue",
+                                "type": "number",
+                                "digest": "Set value normalized. ",
+                                "docked": 0
+                            }
+                        ],
+                        "outputs": [
+                            {
+                                "name": "value",
+                                "type": "number",
+                                "digest": "Parameter value",
+                                "defaultarg": 2,
+                                "hot": 1,
+                                "docked": 0
+                            },
+                            {
+                                "name": "normalized",
+                                "type": "number",
+                                "digest": "Normalized parameter value.",
+                                "docked": 0
+                            }
+                        ],
+                        "helpname": "param",
+                        "aliasOf": "param",
+                        "classname": "param",
+                        "operator": 0,
+                        "versionId": -1661410411,
+                        "changesPatcherIO": 0
+                    },
+                    "text": "param hpf_Q 0.707 @min 0 @max 12",
+                    "varname": "hpf_Q"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-13",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 285.0, 146.0, 60.0, 23.0 ],
+                    "rnbo_classname": "set",
+                    "rnbo_serial": 4,
+                    "rnbo_uniqueid": "set_obj-13",
+                    "rnboinfo": {
+                        "needsInstanceInfo": 1,
+                        "argnames": {
+                            "name": {
+                                "attrOrProp": 2,
+                                "digest": "attribute/param to control",
+                                "defaultarg": 1,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "mandatory": 1
+                            }
+                        },
+                        "inputs": [
+                            {
+                                "name": "input",
+                                "type": [ "bang", "number", "list", "signal" ],
+                                "digest": "attribute or parameter value (bang, number, list)",
+                                "hot": 1,
+                                "docked": 0
+                            }
+                        ],
+                        "outputs": [
+                            {
+                                "name": "output",
+                                "type": [ "bang", "number", "list", "signal" ],
+                                "digest": "connect to first inlet of gen or subpatcher",
+                                "docked": 0
+                            }
+                        ],
+                        "helpname": "set",
+                        "aliasOf": "set",
+                        "classname": "set",
+                        "operator": 0,
+                        "versionId": 1197449671,
+                        "changesPatcherIO": 0
+                    },
+                    "text": "set hpf_Q"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-10",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 79.0, 84.0, 88.0, 23.0 ],
+                    "rnbo_classname": "inport",
+                    "rnbo_extra_attributes": {
+                        "meta": ""
+                    },
+                    "rnbo_serial": 1,
+                    "rnbo_uniqueid": "inport_obj-10",
+                    "text": "inport hpf_freq"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-9",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 79.0, 116.0, 197.0, 23.0 ],
+                    "rnbo_classname": "param",
+                    "rnbo_extra_attributes": {
+                        "meta": "",
+                        "preset": 1,
+                        "displayname": "",
+                        "order": "0",
+                        "exponent": 1.0,
+                        "enum": "",
+                        "displayorder": "-",
+                        "fromnormalized": "",
+                        "ctlin": -1.0,
+                        "tonormalized": "",
+                        "steps": 0.0,
+                        "unit": "",
+                        "sendinit": 1
+                    },
+                    "rnbo_serial": 2,
+                    "rnbo_uniqueid": "hpf_freq",
+                    "rnboinfo": {
+                        "needsInstanceInfo": 1,
+                        "argnames": {
+                            "value": {
+                                "attrOrProp": 1,
+                                "digest": "Parameter value",
+                                "defaultarg": 2,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 1,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "inlet": 1,
+                                "type": "number",
+                                "defaultValue": "0"
+                            },
+                            "normalizedvalue": {
+                                "attrOrProp": 1,
+                                "digest": "Set value normalized. ",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "inlet": 1,
+                                "type": "number"
+                            },
+                            "reset": {
+                                "attrOrProp": 1,
+                                "digest": "Reset param to initial value",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bang"
+                            },
+                            "normalized": {
+                                "attrOrProp": 1,
+                                "digest": "Normalized parameter value.",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "outlet": 1,
+                                "type": "number"
+                            },
+                            "name": {
+                                "attrOrProp": 2,
+                                "digest": "Name of the parameter",
+                                "defaultarg": 1,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "Parameter Name",
+                                "mandatory": 1
+                            },
+                            "enum": {
+                                "attrOrProp": 2,
+                                "digest": "Use an enumerated output",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "list",
+                                "label": "Enum Values",
+                                "displayorder": 6
+                            },
+                            "minimum": {
+                                "attrOrProp": 2,
+                                "digest": "Minimum value",
+                                "isalias": 0,
+                                "aliases": [ "min" ],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0",
+                                "label": "Minimum",
+                                "displayorder": 1
+                            },
+                            "min": {
+                                "attrOrProp": 2,
+                                "digest": "Minimum value",
+                                "isalias": 1,
+                                "aliasOf": "minimum",
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0",
+                                "label": "Minimum",
+                                "displayorder": 1
+                            },
+                            "maximum": {
+                                "attrOrProp": 2,
+                                "digest": "Maximum value",
+                                "isalias": 0,
+                                "aliases": [ "max" ],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1",
+                                "label": "Maximum",
+                                "displayorder": 2
+                            },
+                            "max": {
+                                "attrOrProp": 2,
+                                "digest": "Maximum value",
+                                "isalias": 1,
+                                "aliasOf": "maximum",
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1",
+                                "label": "Maximum",
+                                "displayorder": 2
+                            },
+                            "exponent": {
+                                "attrOrProp": 2,
+                                "digest": "Scale values exponentially",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1",
+                                "label": "Exponent",
+                                "displayorder": 7
+                            },
+                            "steps": {
+                                "attrOrProp": 2,
+                                "digest": "Divide the output into a number of discrete steps",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0",
+                                "label": "Steps",
+                                "displayorder": 8
+                            },
+                            "displayName": {
+                                "attrOrProp": 2,
+                                "digest": "DEPRECATED: Use the lower case 'displayname' instead",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 1,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "Display Name"
+                            },
+                            "displayname": {
+                                "attrOrProp": 2,
+                                "digest": "A more readable name for the parameter in an external RNBO target",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Display Name",
+                                "displayorder": 14
+                            },
+                            "unit": {
+                                "attrOrProp": 2,
+                                "digest": "A symbol to describe the unit of the parameter in an external RNBO target",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Unit",
+                                "displayorder": 15
+                            },
+                            "tonormalized": {
+                                "attrOrProp": 2,
+                                "digest": "Converts a real parameter value to its normalized form",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "To Normalized Expression",
+                                "displayorder": 10
+                            },
+                            "fromnormalized": {
+                                "attrOrProp": 2,
+                                "digest": "Converts a normalized parameter into its actual parameter value",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "label": "From Normalized Expression",
+                                "displayorder": 9
+                            },
+                            "order": {
+                                "attrOrProp": 2,
+                                "digest": "Order in which initial parameter values will be sent out on patcher load. The order can be numeric or symbolic ('first' and 'last')",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "0",
+                                "label": "Restore Order",
+                                "displayorder": 12
+                            },
+                            "displayorder": {
+                                "attrOrProp": 2,
+                                "digest": "Order in which parameters will show up in a list of all parameters. The order can be numeric or symbolic ('first' and 'last')",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "-",
+                                "label": "Display Order",
+                                "displayorder": 13
+                            },
+                            "sendinit": {
+                                "attrOrProp": 2,
+                                "digest": "Send initial value",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "true",
+                                "label": "Send Init",
+                                "displayorder": 4
+                            },
+                            "ctlin": {
+                                "attrOrProp": 2,
+                                "digest": "MIDI controller number to control this parameter.",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "-1",
+                                "label": "MIDI Controller Number.",
+                                "displayorder": 16
+                            },
+                            "meta": {
+                                "attrOrProp": 2,
+                                "digest": "A JSON formatted string containing metadata for use by the exported code",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Metadata",
+                                "displayorder": 17
+                            },
+                            "nopreset": {
+                                "attrOrProp": 2,
+                                "digest": "Do not add this value to the preset [DEPRECATED - USE @preset 0 instead].",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 1,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "false"
+                            },
+                            "preset": {
+                                "attrOrProp": 2,
+                                "digest": "Add this value to the preset.",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "true",
+                                "label": "Include In Preset",
+                                "displayorder": 11
+                            }
+                        },
+                        "inputs": [
+                            {
+                                "name": "value",
+                                "type": "number",
+                                "digest": "Parameter value",
+                                "defaultarg": 2,
+                                "hot": 1,
+                                "docked": 0
+                            },
+                            {
+                                "name": "normalizedvalue",
+                                "type": "number",
+                                "digest": "Set value normalized. ",
+                                "docked": 0
+                            }
+                        ],
+                        "outputs": [
+                            {
+                                "name": "value",
+                                "type": "number",
+                                "digest": "Parameter value",
+                                "defaultarg": 2,
+                                "hot": 1,
+                                "docked": 0
+                            },
+                            {
+                                "name": "normalized",
+                                "type": "number",
+                                "digest": "Normalized parameter value.",
+                                "docked": 0
+                            }
+                        ],
+                        "helpname": "param",
+                        "aliasOf": "param",
+                        "classname": "param",
+                        "operator": 0,
+                        "versionId": -1661410411,
+                        "changesPatcherIO": 0
+                    },
+                    "text": "param hpf_freq @min 20 @max 500",
+                    "varname": "hpf_freq"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-8",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 79.0, 146.0, 72.0, 23.0 ],
+                    "rnbo_classname": "set",
+                    "rnbo_serial": 2,
+                    "rnbo_uniqueid": "set_obj-8",
+                    "rnboinfo": {
+                        "needsInstanceInfo": 1,
+                        "argnames": {
+                            "name": {
+                                "attrOrProp": 2,
+                                "digest": "attribute/param to control",
+                                "defaultarg": 1,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "mandatory": 1
+                            }
+                        },
+                        "inputs": [
+                            {
+                                "name": "input",
+                                "type": [ "bang", "number", "list", "signal" ],
+                                "digest": "attribute or parameter value (bang, number, list)",
+                                "hot": 1,
+                                "docked": 0
+                            }
+                        ],
+                        "outputs": [
+                            {
+                                "name": "output",
+                                "type": [ "bang", "number", "list", "signal" ],
+                                "digest": "connect to first inlet of gen or subpatcher",
+                                "docked": 0
+                            }
+                        ],
+                        "helpname": "set",
+                        "aliasOf": "set",
+                        "classname": "set",
+                        "operator": 0,
+                        "versionId": 1197449671,
+                        "changesPatcherIO": 0
+                    },
+                    "text": "set hpf_freq"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-3",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 22.0, 735.0, 43.0, 23.0 ],
+                    "rnbo_classname": "out~",
+                    "rnbo_extra_attributes": {
+                        "comment": "",
+                        "meta": ""
+                    },
+                    "rnbo_serial": 1,
+                    "rnbo_uniqueid": "out~_obj-3",
+                    "rnboinfo": {
+                        "needsInstanceInfo": 1,
+                        "argnames": {
+                            "in1": {
+                                "attrOrProp": 1,
+                                "digest": "signal sent to outlet with index 1",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 0,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "inlet": 1,
+                                "type": "signal"
+                            },
+                            "index": {
+                                "attrOrProp": 2,
+                                "digest": "outlet number",
+                                "defaultarg": 1,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "mandatory": 1
+                            },
+                            "comment": {
+                                "attrOrProp": 2,
+                                "digest": "mouse over comment",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol"
+                            },
+                            "meta": {
+                                "attrOrProp": 2,
+                                "digest": "A JSON formatted string containing metadata for use by the exported code",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Metadata",
+                                "displayorder": 3
+                            }
+                        },
+                        "inputs": [
+                            {
+                                "name": "in1",
+                                "type": "signal",
+                                "digest": "signal sent to outlet with index 1",
+                                "displayName": "",
+                                "hot": 1,
+                                "docked": 0
+                            }
+                        ],
+                        "outputs": [],
+                        "helpname": "out~",
+                        "aliasOf": "out~",
+                        "classname": "out~",
+                        "operator": 0,
+                        "versionId": 1989326771,
+                        "changesPatcherIO": 1
+                    },
+                    "text": "out~ 1"
+                }
+            },
+            {
+                "box": {
+                    "code": "// --- 5-Band Mastering EQ ---\n// in 1: audio input\n// out 1: filtered audio\n// Bands: HPF, Low Shelf, Bell 1, Bell 2, High Shelf\n\n// --- Band 1: High-Pass Filter ---\n@param({ min: 20, max: 500 }) hpf_freq = 30;\n@param({ min: 0.1, max: 5 }) hpf_Q = 0.707;\n@param({ min: 0, max: 1 }) hpf_on = 0;  // 0 = bypass\n\n@state hp_s1 = 0;\n@state hp_s2 = 0;\n\n// --- Band 2: Low Shelf ---\n@param({ min: 20, max: 1000 }) ls_freq = 80;\n@param({ min: -15, max: 15 }) ls_gain = 0;\n@param({ min: 0.1, max: 5 }) ls_Q = 0.707;\n\n@state ls_s1 = 0;\n@state ls_s2 = 0;\n\n// --- Band 3: Peaking EQ 1 ---\n@param({ min: 20, max: 20000 }) pk1_freq = 1000;\n@param({ min: -15, max: 15 }) pk1_gain = 0;\n@param({ min: 0.1, max: 10 }) pk1_Q = 1.0;\n\n@state pk1_s1 = 0;\n@state pk1_s2 = 0;\n\n// --- Band 4: Peaking EQ 2 ---\n@param({ min: 20, max: 20000 }) pk2_freq = 4000;\n@param({ min: -15, max: 15 }) pk2_gain = 0;\n@param({ min: 0.1, max: 10 }) pk2_Q = 1.0;\n\n@state pk2_s1 = 0;\n@state pk2_s2 = 0;\n\n// --- Band 5: High Shelf ---\n@param({ min: 1000, max: 20000 }) hs_freq = 8000;\n@param({ min: -15, max: 15 }) hs_gain = 0;\n@param({ min: 0.1, max: 5 }) hs_Q = 0.707;\n\n@state hs_s1 = 0;\n@state hs_s2 = 0;\n\nlet x = in1;\n\n// --- Process Band 1: HPF ---\nlet omega = TWOPI * hpf_freq / samplerate();\nlet sin_w = sin(omega);\nlet cos_w = cos(omega);\nlet alpha = sin_w / (2 * hpf_Q);\nlet a0 = 1 + alpha;\n\nlet b0 = ((1 + cos_w) / 2) / a0;\nlet b1_c = (-(1 + cos_w)) / a0;\nlet b2 = ((1 + cos_w) / 2) / a0;\nlet a1_c = (-2 * cos_w) / a0;\nlet a2_c = (1 - alpha) / a0;\n\nlet y = b0 * x + hp_s1;\nhp_s1 = b1_c * x - a1_c * y + hp_s2;\nhp_s2 = b2 * x - a2_c * y;\nlet hp_out = fixdenorm(y);\n\n// Bypass if hpf_on < 0.5\nx = hpf_on >= 0.5 ? hp_out : x;\n\n// --- Process Band 2: Low Shelf ---\nlet A = pow(10, ls_gain / 40);\nomega = TWOPI * ls_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * ls_Q);\nlet tsaa = 2 * sqrt(A) * alpha;\na0 = (A + 1) + (A - 1) * cos_w + tsaa;\n\nb0 = (A * ((A + 1) - (A - 1) * cos_w + tsaa)) / a0;\nb1_c = (2 * A * ((A - 1) - (A + 1) * cos_w)) / a0;\nb2 = (A * ((A + 1) - (A - 1) * cos_w - tsaa)) / a0;\na1_c = (-2 * ((A - 1) + (A + 1) * cos_w)) / a0;\na2_c = ((A + 1) + (A - 1) * cos_w - tsaa) / a0;\n\ny = b0 * x + ls_s1;\nls_s1 = b1_c * x - a1_c * y + ls_s2;\nls_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 3: Peaking EQ 1 ---\nA = pow(10, pk1_gain / 40);\nomega = TWOPI * pk1_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * pk1_Q);\na0 = 1 + alpha / A;\n\nb0 = (1 + alpha * A) / a0;\nb1_c = (-2 * cos_w) / a0;\nb2 = (1 - alpha * A) / a0;\na1_c = (-2 * cos_w) / a0;\na2_c = (1 - alpha / A) / a0;\n\ny = b0 * x + pk1_s1;\npk1_s1 = b1_c * x - a1_c * y + pk1_s2;\npk1_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 4: Peaking EQ 2 ---\nA = pow(10, pk2_gain / 40);\nomega = TWOPI * pk2_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * pk2_Q);\na0 = 1 + alpha / A;\n\nb0 = (1 + alpha * A) / a0;\nb1_c = (-2 * cos_w) / a0;\nb2 = (1 - alpha * A) / a0;\na1_c = (-2 * cos_w) / a0;\na2_c = (1 - alpha / A) / a0;\n\ny = b0 * x + pk2_s1;\npk2_s1 = b1_c * x - a1_c * y + pk2_s2;\npk2_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 5: High Shelf ---\nA = pow(10, hs_gain / 40);\nomega = TWOPI * hs_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * hs_Q);\ntsaa = 2 * sqrt(A) * alpha;\na0 = (A + 1) - (A - 1) * cos_w + tsaa;\n\nb0 = (A * ((A + 1) + (A - 1) * cos_w + tsaa)) / a0;\nb1_c = (-2 * A * ((A - 1) + (A + 1) * cos_w)) / a0;\nb2 = (A * ((A + 1) + (A - 1) * cos_w - tsaa)) / a0;\na1_c = (2 * ((A - 1) - (A + 1) * cos_w)) / a0;\na2_c = ((A + 1) - (A - 1) * cos_w - tsaa) / a0;\n\ny = b0 * x + hs_s1;\nhs_s1 = b1_c * x - a1_c * y + hs_s2;\nhs_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\nout1 = x;",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-2",
+                    "maxclass": "codebox~",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 22.0, 229.0, 765.0, 491.0 ],
+                    "rnbo_classname": "codebox~",
+                    "rnbo_extra_attributes": {
+                        "expr": "",
+                        "code": "// --- 5-Band Mastering EQ ---\n// in 1: audio input\n// out 1: filtered audio\n// Bands: HPF, Low Shelf, Bell 1, Bell 2, High Shelf\n\n// --- Band 1: High-Pass Filter ---\n@param({ min: 20, max: 500 }) hpf_freq = 30;\n@param({ min: 0.1, max: 5 }) hpf_Q = 0.707;\n@param({ min: 0, max: 1 }) hpf_on = 0;  // 0 = bypass\n\n@state hp_s1 = 0;\n@state hp_s2 = 0;\n\n// --- Band 2: Low Shelf ---\n@param({ min: 20, max: 1000 }) ls_freq = 80;\n@param({ min: -15, max: 15 }) ls_gain = 0;\n@param({ min: 0.1, max: 5 }) ls_Q = 0.707;\n\n@state ls_s1 = 0;\n@state ls_s2 = 0;\n\n// --- Band 3: Peaking EQ 1 ---\n@param({ min: 20, max: 20000 }) pk1_freq = 1000;\n@param({ min: -15, max: 15 }) pk1_gain = 0;\n@param({ min: 0.1, max: 10 }) pk1_Q = 1.0;\n\n@state pk1_s1 = 0;\n@state pk1_s2 = 0;\n\n// --- Band 4: Peaking EQ 2 ---\n@param({ min: 20, max: 20000 }) pk2_freq = 4000;\n@param({ min: -15, max: 15 }) pk2_gain = 0;\n@param({ min: 0.1, max: 10 }) pk2_Q = 1.0;\n\n@state pk2_s1 = 0;\n@state pk2_s2 = 0;\n\n// --- Band 5: High Shelf ---\n@param({ min: 1000, max: 20000 }) hs_freq = 8000;\n@param({ min: -15, max: 15 }) hs_gain = 0;\n@param({ min: 0.1, max: 5 }) hs_Q = 0.707;\n\n@state hs_s1 = 0;\n@state hs_s2 = 0;\n\nlet x = in1;\n\n// --- Process Band 1: HPF ---\nlet omega = TWOPI * hpf_freq / samplerate();\nlet sin_w = sin(omega);\nlet cos_w = cos(omega);\nlet alpha = sin_w / (2 * hpf_Q);\nlet a0 = 1 + alpha;\n\nlet b0 = ((1 + cos_w) / 2) / a0;\nlet b1_c = (-(1 + cos_w)) / a0;\nlet b2 = ((1 + cos_w) / 2) / a0;\nlet a1_c = (-2 * cos_w) / a0;\nlet a2_c = (1 - alpha) / a0;\n\nlet y = b0 * x + hp_s1;\nhp_s1 = b1_c * x - a1_c * y + hp_s2;\nhp_s2 = b2 * x - a2_c * y;\nlet hp_out = fixdenorm(y);\n\n// Bypass if hpf_on < 0.5\nx = hpf_on >= 0.5 ? hp_out : x;\n\n// --- Process Band 2: Low Shelf ---\nlet A = pow(10, ls_gain / 40);\nomega = TWOPI * ls_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * ls_Q);\nlet tsaa = 2 * sqrt(A) * alpha;\na0 = (A + 1) + (A - 1) * cos_w + tsaa;\n\nb0 = (A * ((A + 1) - (A - 1) * cos_w + tsaa)) / a0;\nb1_c = (2 * A * ((A - 1) - (A + 1) * cos_w)) / a0;\nb2 = (A * ((A + 1) - (A - 1) * cos_w - tsaa)) / a0;\na1_c = (-2 * ((A - 1) + (A + 1) * cos_w)) / a0;\na2_c = ((A + 1) + (A - 1) * cos_w - tsaa) / a0;\n\ny = b0 * x + ls_s1;\nls_s1 = b1_c * x - a1_c * y + ls_s2;\nls_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 3: Peaking EQ 1 ---\nA = pow(10, pk1_gain / 40);\nomega = TWOPI * pk1_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * pk1_Q);\na0 = 1 + alpha / A;\n\nb0 = (1 + alpha * A) / a0;\nb1_c = (-2 * cos_w) / a0;\nb2 = (1 - alpha * A) / a0;\na1_c = (-2 * cos_w) / a0;\na2_c = (1 - alpha / A) / a0;\n\ny = b0 * x + pk1_s1;\npk1_s1 = b1_c * x - a1_c * y + pk1_s2;\npk1_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 4: Peaking EQ 2 ---\nA = pow(10, pk2_gain / 40);\nomega = TWOPI * pk2_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * pk2_Q);\na0 = 1 + alpha / A;\n\nb0 = (1 + alpha * A) / a0;\nb1_c = (-2 * cos_w) / a0;\nb2 = (1 - alpha * A) / a0;\na1_c = (-2 * cos_w) / a0;\na2_c = (1 - alpha / A) / a0;\n\ny = b0 * x + pk2_s1;\npk2_s1 = b1_c * x - a1_c * y + pk2_s2;\npk2_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 5: High Shelf ---\nA = pow(10, hs_gain / 40);\nomega = TWOPI * hs_freq / samplerate();\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * hs_Q);\ntsaa = 2 * sqrt(A) * alpha;\na0 = (A + 1) - (A - 1) * cos_w + tsaa;\n\nb0 = (A * ((A + 1) + (A - 1) * cos_w + tsaa)) / a0;\nb1_c = (-2 * A * ((A - 1) + (A + 1) * cos_w)) / a0;\nb2 = (A * ((A + 1) + (A - 1) * cos_w - tsaa)) / a0;\na1_c = (2 * ((A - 1) - (A + 1) * cos_w)) / a0;\na2_c = ((A + 1) - (A - 1) * cos_w - tsaa) / a0;\n\ny = b0 * x + hs_s1;\nhs_s1 = b1_c * x - a1_c * y + hs_s2;\nhs_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\nout1 = x;",
+                        "nocache": 0,
+                        "safemath": 1
+                    },
+                    "rnbo_serial": 5,
+                    "rnbo_uniqueid": "codebox~_obj-2",
+                    "rnboinfo": {
+                        "needsInstanceInfo": 1,
+                        "argnames": {
+                            "reset": {
+                                "attrOrProp": 1,
+                                "digest": "Reset all state and params to initial values",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bang"
+                            },
+                            "in1": {
+                                "attrOrProp": 1,
+                                "digest": "in1",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "inlet": 1,
+                                "type": "number"
+                            },
+                            "out1": {
+                                "attrOrProp": 1,
+                                "digest": "out1",
+                                "isalias": 0,
+                                "aliases": [],
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "outlet": 1,
+                                "type": "signal"
+                            },
+                            "hpf_freq": {
+                                "attrOrProp": 1,
+                                "digest": "hpf_freq",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "30"
+                            },
+                            "hpf_Q": {
+                                "attrOrProp": 1,
+                                "digest": "hpf_Q",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0.707"
+                            },
+                            "hpf_on": {
+                                "attrOrProp": 1,
+                                "digest": "hpf_on",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0"
+                            },
+                            "ls_freq": {
+                                "attrOrProp": 1,
+                                "digest": "ls_freq",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "80"
+                            },
+                            "ls_gain": {
+                                "attrOrProp": 1,
+                                "digest": "ls_gain",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0"
+                            },
+                            "ls_Q": {
+                                "attrOrProp": 1,
+                                "digest": "ls_Q",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0.707"
+                            },
+                            "pk1_freq": {
+                                "attrOrProp": 1,
+                                "digest": "pk1_freq",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1000"
+                            },
+                            "pk1_gain": {
+                                "attrOrProp": 1,
+                                "digest": "pk1_gain",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0"
+                            },
+                            "pk1_Q": {
+                                "attrOrProp": 1,
+                                "digest": "pk1_Q",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1"
+                            },
+                            "pk2_freq": {
+                                "attrOrProp": 1,
+                                "digest": "pk2_freq",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "4000"
+                            },
+                            "pk2_gain": {
+                                "attrOrProp": 1,
+                                "digest": "pk2_gain",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0"
+                            },
+                            "pk2_Q": {
+                                "attrOrProp": 1,
+                                "digest": "pk2_Q",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "1"
+                            },
+                            "hs_freq": {
+                                "attrOrProp": 1,
+                                "digest": "hs_freq",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "8000"
+                            },
+                            "hs_gain": {
+                                "attrOrProp": 1,
+                                "digest": "hs_gain",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0"
+                            },
+                            "hs_Q": {
+                                "attrOrProp": 1,
+                                "digest": "hs_Q",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 1,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "defaultValue": "0.707"
+                            },
+                            "expr": {
+                                "attrOrProp": 2,
+                                "digest": "expr",
+                                "defaultarg": 1,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol"
+                            },
+                            "safemath": {
+                                "attrOrProp": 2,
+                                "digest": "Use safe math expressions (e.g.: division by 0 will not crash).",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "true"
+                            },
+                            "nocache": {
+                                "attrOrProp": 2,
+                                "digest": "Do not use parsing cache. This is only useful with very very big code sizes. Code generation will then take a looooong time.",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "bool",
+                                "defaultValue": "false"
+                            }
+                        },
+                        "inputs": [
+                            {
+                                "name": "in1",
+                                "type": "auto",
+                                "digest": "in1",
+                                "hot": 1,
+                                "docked": 0
+                            }
+                        ],
+                        "outputs": [
+                            {
+                                "name": "out1",
+                                "type": "signal",
+                                "digest": "out1",
+                                "docked": 0
+                            }
+                        ],
+                        "helpname": "codebox~",
+                        "aliasOf": "expr~",
+                        "classname": "codebox~",
+                        "operator": 0,
+                        "versionId": 527839773,
+                        "changesPatcherIO": 0
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 22.0, 26.0, 35.0, 23.0 ],
+                    "rnbo_classname": "in~",
+                    "rnbo_extra_attributes": {
+                        "comment": "",
+                        "meta": ""
+                    },
+                    "rnbo_serial": 1,
+                    "rnbo_uniqueid": "in~_obj-1",
+                    "rnboinfo": {
+                        "needsInstanceInfo": 1,
+                        "argnames": {
+                            "out1": {
+                                "attrOrProp": 1,
+                                "digest": "signal from inlet with index 1",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 0,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "outlet": 1,
+                                "type": "signal"
+                            },
+                            "index": {
+                                "attrOrProp": 2,
+                                "digest": "inlet number",
+                                "defaultarg": 1,
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "number",
+                                "mandatory": 1
+                            },
+                            "comment": {
+                                "attrOrProp": 2,
+                                "digest": "mouse over comment",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol"
+                            },
+                            "meta": {
+                                "attrOrProp": 2,
+                                "digest": "A JSON formatted string containing metadata for use by the exported code",
+                                "isalias": 0,
+                                "aliases": [],
+                                "settable": 1,
+                                "attachable": 0,
+                                "isparam": 0,
+                                "deprecated": 0,
+                                "touched": 0,
+                                "type": "symbol",
+                                "defaultValue": "",
+                                "label": "Metadata",
+                                "displayorder": 3
+                            }
+                        },
+                        "inputs": [],
+                        "outputs": [
+                            {
+                                "name": "out1",
+                                "type": "signal",
+                                "digest": "signal from inlet with index 1",
+                                "displayName": "",
+                                "docked": 0
+                            }
+                        ],
+                        "helpname": "in~",
+                        "aliasOf": "in~",
+                        "classname": "in~",
+                        "operator": 0,
+                        "versionId": -1654556303,
+                        "changesPatcherIO": 1
+                    },
+                    "text": "in~ 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-2", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-9", 0 ],
+                    "source": [ "obj-10", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-12", 0 ],
+                    "source": [ "obj-11", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-13", 0 ],
+                    "source": [ "obj-12", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-2", 0 ],
+                    "source": [ "obj-13", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-3", 0 ],
+                    "source": [ "obj-2", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-2", 0 ],
+                    "source": [ "obj-8", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-8", 0 ],
+                    "source": [ "obj-9", 0 ]
+                }
+            }
+        ]
+    }
+}

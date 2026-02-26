@@ -1,0 +1,65 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- Envelope Detector ---\n// in 1: audio input (mono or linked stereo max)\n// out 1: envelope level (linear)\n// Branching detector with separate attack and release\n\nParam attack_ms(10, min=0.1, max=100);    // Attack in ms\nParam release_ms(100, min=10, max=1000);   // Release in ms\nParam mode(0, min=0, max=1);               // 0 = peak, 1 = RMS\n\nHistory env(0);\n\nx = in1;\n\n// Detection input\npeak_in = abs(x);\nrms_in = x * x;\ndet_in = mode >= 0.5 ? rms_in : peak_in;\n\n// Coefficients (convert ms to seconds, then to one-pole coeff)\natt = exp(-1 / (attack_ms * 0.001 * samplerate));\nrel = exp(-1 / (release_ms * 0.001 * samplerate));\n\n// Branching follower\ncoeff = det_in > env ? att : rel;\nenv = coeff * env + (1 - coeff) * det_in;\nenv = fixdenorm(env);\n\n// Output: if RMS mode, take sqrt for display/gain calc\nout1 = mode >= 0.5 ? sqrt(max(env, 0)) : env;",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}

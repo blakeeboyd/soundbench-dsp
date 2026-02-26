@@ -1,0 +1,65 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- LUFS Momentary Loudness ---\n// in 1: K-weighted left\n// in 2: K-weighted right\n// out 1: momentary loudness in LUFS\n//\n// Uses a running sum over a 400ms window.\n// At 48kHz, 400ms = 19200 samples.\n// We use a Data buffer as a circular accumulator.\n\nData sq_buf(19200);  // Adjust for sample rate if needed\n\nHistory write_idx(0);\nHistory running_sum(0);\n\nwindow_size = floor(0.4 * samplerate);\nwindow_size = min(window_size, 19200);\n\nL = in1;\nR = in2;\n\n// Squared sum of both channels (stereo, equal weight)\nnew_val = L * L + R * R;\n\n// Read the oldest value we're about to overwrite\nold_val = peek(sq_buf, write_idx % window_size, 0, channels=1);\n\n// Update running sum\nrunning_sum = running_sum - old_val + new_val;\nrunning_sum = max(running_sum, 0);  // Safety\n\n// Write new value\npoke(sq_buf, new_val, write_idx % window_size);\nwrite_idx = (write_idx + 1) % window_size;\n\n// Mean power\nmean_power = running_sum / max(window_size, 1);\n\n// LUFS = -0.691 + 10 * log10(mean_power)\nlufs = -0.691 + 10 * log10(max(mean_power, 1e-10));\n\nout1 = lufs;",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}

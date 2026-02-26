@@ -1,0 +1,65 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- K-Weighting Filter (BS.1770, 44.1kHz) ---\n// Recalculated coefficients for 44.1kHz sample rate\n// in 1: audio input\n// out 1: K-weighted audio\n\nHistory s1_1(0);\nHistory s1_2(0);\nHistory s2_1(0);\nHistory s2_2(0);\n\nx = in1;\n\n// --- Stage 1: Pre-filter at 44.1kHz ---\nb0_1 = 1.5308412300498355;\nb1_1 = -2.6509799951547297;\nb2_1 = 1.1690790799215869;\na1_1 = -1.6636551132560204;\na2_1 = 0.7125954280732254;\n\ny1 = b0_1 * x + s1_1;\ns1_1 = b1_1 * x - a1_1 * y1 + s1_2;\ns1_2 = b2_1 * x - a2_1 * y1;\n\n// --- Stage 2: RLB high-pass at 44.1kHz ---\nb0_2 = 1.0;\nb1_2 = -2.0;\nb2_2 = 1.0;\na1_2 = -1.98916967823113;\na2_2 = 0.98919924263707;\n\ny2 = b0_2 * y1 + s2_1;\ns2_1 = b1_2 * y1 - a1_2 * y2 + s2_2;\ns2_2 = b2_2 * y1 - a2_2 * y2;\n\nout1 = fixdenorm(y2);",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,76 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 59.0, 119.0, 1009.0, 563.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "Param r(0.1);\nt = in1;\nhalf_r = r * 0.5;\n\nfade_in  = 0.5 * (1 - cos(twopi * t / r));\nfade_out = 0.5 * (1 - cos(twopi * (1 - t) / r));\n\nout1 = r < 0.001 ? 1. : (t < half_r ? fade_in : (t > 1 - half_r ? fade_out : 1.));",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-29",
+                    "maxclass": "codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 15.0, 45.0, 660.0, 165.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-27",
+                    "linecount": 21,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 120.0, 240.0, 605.0, 288.0 ],
+                    "text": "Tukey (tapered cosine): Flat in the middle with cosine tapers at the edges. Useful when you want a sustained portion with smooth fade-in/out — common in looper crossfades.\n\nA Tukey (tapered cosine) window has three regions: a cosine fade-in, a flat sustain at 1.0, and a cosine fade-out.\nThe parameter r (0.-1.) controls the ratio of tapered-to-flat:\n\nr = 0: Rectangular (no fade, all flat)\nr = 0.5: Half tapered, half flat (common default)\nr = 1: Full Hann window (no flat section)\nThe math (where t goes 0.-1.):\n\n\nif t < r/2:\n    gain = 0.5 * (1 - cos(2π * t / r))\nelse if t > 1 - r/2:\n    gain = 0.5 * (1 - cos(2π * (1 - t) / r))\nelse:\n    gain = 1.0\n\nPractical use for your looper: With r = 0.1, you get a 5% fade-in and 5% fade-out with 90% full volume in between — perfect for eliminating clicks at loop boundaries without audibly affecting the recording."
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 15.0, 15.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 15.0, 225.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-29", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-29", 0 ]
+                }
+            }
+        ]
+    }
+}

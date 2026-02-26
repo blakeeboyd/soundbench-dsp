@@ -1,0 +1,175 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 59.0, 119.0, 1298.0, 563.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "id": "obj-36",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 375.0, 135.0, 49.0, 22.0 ],
+                    "text": "/"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-35",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 405.0, 105.0, 134.0, 22.0 ],
+                    "text": "param tau @default 0.2"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-34",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 375.0, 105.0, 27.0, 22.0 ],
+                    "text": "* -1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-33",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 300.0, 210.0, 31.0, 22.0 ],
+                    "text": "pow"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-32",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 300.0, 105.0, 19.0, 22.0 ],
+                    "text": "e"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-31",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 180.0, 195.0, 29.5, 22.0 ],
+                    "text": "-"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-30",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 180.0, 165.0, 19.0, 22.0 ],
+                    "text": "1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-27",
+                    "linecount": 36,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 583.0, 24.0, 605.0, 489.0 ],
+                    "text": "Asymptotic / RC filter: gain = 1 - e^(-t/τ) \n\n— mimics an analog RC circuit charging. Never quite reaches 1.0, so you clip it. Natural \"knob turn\" feel.\n\nThis models a capacitor charging through a resistor. It's how analog gear naturally responds — when you turn a knob, voltage doesn't jump instantly, it curves toward the target.\n\nKey behavior:\n\nStarts fast, then decelerates as it approaches 1.0\nMathematically never reaches 1.0 — it approaches it asymptotically (hence the name)\nAt t = τ (one time constant), you're at ~63.2%\nAt t = 3τ, ~95%\nAt t = 5τ, ~99.3%\nτ (tau) controls speed:\n\nSmall τ (e.g. 0.1): fast attack, reaches ~99% by t=0.5\nLarge τ (e.g. 0.5): slow, lazy rise, still only ~86% at t=1.0\nτ = 1.0 would only reach 63% at the end — you'd always hear a volume dip\nThe problem: Since it never hits 1.0, you need to either:\n\nClip it: min(gain, 1.0) — but it never actually gets there\nNormalize it: gain = (1 - e^(-t/τ)) / (1 - e^(-1/τ)) — forces output to exactly 1.0 when t=1.0\nJust accept it — in practice the difference is inaudible for small τ\nGenExpr (normalized):\n\n\nParam tau(0.2);\ndenom = 1 - exp(-1 / tau);\nout1 = (1 - exp(-in1 / tau)) / denom;\nWhy it sounds good: Human hearing perceives loudness logarithmically. This curve's fast initial rise matches how we expect volume to respond — it \"feels\" like a linear change even though it isn't. It's essentially what slide~ does in Max (one-pole lowpass filter applied to a step function).\n\nFor fade-out, flip it: gain = e^(-t/τ) — fast initial drop, long tail. This is the natural decay of a reverb, a plucked string, or a released note. It's why exponential release envelopes sound more natural than linear ones."
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 375.0, 75.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 180.0, 315.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-34", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-31", 0 ],
+                    "source": [ "obj-30", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-31", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-33", 0 ],
+                    "source": [ "obj-32", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-31", 1 ],
+                    "source": [ "obj-33", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-36", 0 ],
+                    "source": [ "obj-34", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-36", 1 ],
+                    "source": [ "obj-35", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-33", 1 ],
+                    "source": [ "obj-36", 0 ]
+                }
+            }
+        ]
+    }
+}

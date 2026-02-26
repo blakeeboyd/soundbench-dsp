@@ -1,0 +1,65 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- True Peak Estimator ---\n// in 1: audio input\n// out 1: true peak level (linear, includes inter-sample peaks)\n// Uses 4-point Lagrange interpolation at 0.25, 0.5, 0.75\n\nParam release_ms(1700, min=100, max=3000);\n\nHistory s0(0);   // x[n-3]\nHistory s1(0);   // x[n-2]\nHistory s2(0);   // x[n-1]\nHistory tp_env(0);\n\nx = in1;  // x[n] = current sample (s3)\n\n// 4-point Lagrange interpolation at fractional position t\n// Points: s0, s1, s2, s3 (oldest to newest)\ns3 = x;\n\n// Check at t = 0.25\nt = 0.25;\nL0 = s0 * (t-1)*(t-2)*(t-3) / ((-1)*(-2)*(-3));\nL1 = s1 * (t-0)*(t-2)*(t-3) / ((1)*(-1)*(-2));\nL2 = s2 * (t-0)*(t-1)*(t-3) / ((2)*(1)*(-1));\nL3 = s3 * (t-0)*(t-1)*(t-2) / ((3)*(2)*(1));\ninterp_25 = abs(L0 + L1 + L2 + L3);\n\n// Check at t = 0.5\nt = 0.5;\nL0 = s0 * (t-1)*(t-2)*(t-3) / ((-1)*(-2)*(-3));\nL1 = s1 * (t-0)*(t-2)*(t-3) / ((1)*(-1)*(-2));\nL2 = s2 * (t-0)*(t-1)*(t-3) / ((2)*(1)*(-1));\nL3 = s3 * (t-0)*(t-1)*(t-2) / ((3)*(2)*(1));\ninterp_50 = abs(L0 + L1 + L2 + L3);\n\n// Check at t = 0.75\nt = 0.75;\nL0 = s0 * (t-1)*(t-2)*(t-3) / ((-1)*(-2)*(-3));\nL1 = s1 * (t-0)*(t-2)*(t-3) / ((1)*(-1)*(-2));\nL2 = s2 * (t-0)*(t-1)*(t-3) / ((2)*(1)*(-1));\nL3 = s3 * (t-0)*(t-1)*(t-2) / ((3)*(2)*(1));\ninterp_75 = abs(L0 + L1 + L2 + L3);\n\n// Max of all sample and inter-sample peaks\ncurrent_peak = max(abs(s2), max(interp_25, max(interp_50, interp_75)));\n\n// Peak hold with release\nrel = exp(-1 / (release_ms * 0.001 * samplerate));\ntp_env = current_peak > tp_env ? current_peak : rel * tp_env;\ntp_env = fixdenorm(tp_env);\n\n// Shift history\ns0 = s1;\ns1 = s2;\ns2 = s3;\n\nout1 = tp_env;\n// To get dBTP: 20 * log10(max(tp_env, 0.000001))",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}

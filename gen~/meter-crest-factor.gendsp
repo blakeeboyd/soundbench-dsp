@@ -1,0 +1,65 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- Crest Factor ---\n// in 1: audio input\n// out 1: crest factor in dB (peak - RMS)\n// Higher = more dynamic. Lower = more compressed.\n\nParam window_ms(300, min=50, max=1000);\n\nHistory peak_env(0);\nHistory rms_env(0);\n\nx = in1;\nax = abs(x);\n\npeak_rel = exp(-1 / (1.7 * samplerate));  // 1.7s release\nrms_coeff = exp(-1 / (window_ms * 0.001 * samplerate));\n\n// Peak follower\npeak_env = ax > peak_env ? ax : peak_rel * peak_env;\npeak_env = fixdenorm(peak_env);\n\n// RMS follower\nrms_env = rms_coeff * rms_env + (1 - rms_coeff) * (x * x);\nrms_env = fixdenorm(rms_env);\nrms_lin = sqrt(max(rms_env, 0));\n\npeak_db = 20 * log10(max(peak_env, 0.000001));\nrms_db = 20 * log10(max(rms_lin, 0.000001));\n\nout1 = peak_db - rms_db;",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}

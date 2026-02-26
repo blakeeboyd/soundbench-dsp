@@ -1,0 +1,66 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- 5-Band Mastering EQ ---\n// in 1: audio input\n// out 1: filtered audio\n// Bands: HPF, Low Shelf, Bell 1, Bell 2, High Shelf\n\n// --- Band 1: High-Pass Filter ---\nParam hpf_freq(30, min=20, max=500);\nParam hpf_Q(0.707, min=0.1, max=5);\nParam hpf_on(0, min=0, max=1);  // 0 = bypass\n\nHistory hp_s1(0);\nHistory hp_s2(0);\n\n// --- Band 2: Low Shelf ---\nParam ls_freq(80, min=20, max=1000);\nParam ls_gain(0, min=-15, max=15);\nParam ls_Q(0.707, min=0.1, max=5);\n\nHistory ls_s1(0);\nHistory ls_s2(0);\n\n// --- Band 3: Peaking EQ 1 ---\nParam pk1_freq(1000, min=20, max=20000);\nParam pk1_gain(0, min=-15, max=15);\nParam pk1_Q(1.0, min=0.1, max=10);\n\nHistory pk1_s1(0);\nHistory pk1_s2(0);\n\n// --- Band 4: Peaking EQ 2 ---\nParam pk2_freq(4000, min=20, max=20000);\nParam pk2_gain(0, min=-15, max=15);\nParam pk2_Q(1.0, min=0.1, max=10);\n\nHistory pk2_s1(0);\nHistory pk2_s2(0);\n\n// --- Band 5: High Shelf ---\nParam hs_freq(8000, min=1000, max=20000);\nParam hs_gain(0, min=-15, max=15);\nParam hs_Q(0.707, min=0.1, max=5);\n\nHistory hs_s1(0);\nHistory hs_s2(0);\n\nx = in1;\n\n// --- Process Band 1: HPF ---\nomega = TWOPI * hpf_freq / samplerate;\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * hpf_Q);\na0 = 1 + alpha;\n\nb0 = ((1 + cos_w) / 2) / a0;\nb1_c = (-(1 + cos_w)) / a0;\nb2 = ((1 + cos_w) / 2) / a0;\na1_c = (-2 * cos_w) / a0;\na2_c = (1 - alpha) / a0;\n\ny = b0 * x + hp_s1;\nhp_s1 = b1_c * x - a1_c * y + hp_s2;\nhp_s2 = b2 * x - a2_c * y;\nhp_out = fixdenorm(y);\n\n// Bypass if hpf_on < 0.5\nx = hpf_on >= 0.5 ? hp_out : x;\n\n// --- Process Band 2: Low Shelf ---\nA = pow(10, ls_gain / 40);\nomega = TWOPI * ls_freq / samplerate;\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * ls_Q);\ntsaa = 2 * sqrt(A) * alpha;\na0 = (A + 1) + (A - 1) * cos_w + tsaa;\n\nb0 = (A * ((A + 1) - (A - 1) * cos_w + tsaa)) / a0;\nb1_c = (2 * A * ((A - 1) - (A + 1) * cos_w)) / a0;\nb2 = (A * ((A + 1) - (A - 1) * cos_w - tsaa)) / a0;\na1_c = (-2 * ((A - 1) + (A + 1) * cos_w)) / a0;\na2_c = ((A + 1) + (A - 1) * cos_w - tsaa) / a0;\n\ny = b0 * x + ls_s1;\nls_s1 = b1_c * x - a1_c * y + ls_s2;\nls_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 3: Peaking EQ 1 ---\nA = pow(10, pk1_gain / 40);\nomega = TWOPI * pk1_freq / samplerate;\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * pk1_Q);\na0 = 1 + alpha / A;\n\nb0 = (1 + alpha * A) / a0;\nb1_c = (-2 * cos_w) / a0;\nb2 = (1 - alpha * A) / a0;\na1_c = (-2 * cos_w) / a0;\na2_c = (1 - alpha / A) / a0;\n\ny = b0 * x + pk1_s1;\npk1_s1 = b1_c * x - a1_c * y + pk1_s2;\npk1_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 4: Peaking EQ 2 ---\nA = pow(10, pk2_gain / 40);\nomega = TWOPI * pk2_freq / samplerate;\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * pk2_Q);\na0 = 1 + alpha / A;\n\nb0 = (1 + alpha * A) / a0;\nb1_c = (-2 * cos_w) / a0;\nb2 = (1 - alpha * A) / a0;\na1_c = (-2 * cos_w) / a0;\na2_c = (1 - alpha / A) / a0;\n\ny = b0 * x + pk2_s1;\npk2_s1 = b1_c * x - a1_c * y + pk2_s2;\npk2_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\n// --- Process Band 5: High Shelf ---\nA = pow(10, hs_gain / 40);\nomega = TWOPI * hs_freq / samplerate;\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * hs_Q);\ntsaa = 2 * sqrt(A) * alpha;\na0 = (A + 1) - (A - 1) * cos_w + tsaa;\n\nb0 = (A * ((A + 1) + (A - 1) * cos_w + tsaa)) / a0;\nb1_c = (-2 * A * ((A - 1) + (A + 1) * cos_w)) / a0;\nb2 = (A * ((A + 1) + (A - 1) * cos_w - tsaa)) / a0;\na1_c = (2 * ((A - 1) - (A + 1) * cos_w)) / a0;\na2_c = ((A + 1) - (A - 1) * cos_w - tsaa) / a0;\n\ny = b0 * x + hs_s1;\nhs_s1 = b1_c * x - a1_c * y + hs_s2;\nhs_s2 = b2 * x - a2_c * y;\nx = fixdenorm(y);\n\nout1 = x;",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ],
+        "autosave": 0
+    }
+}

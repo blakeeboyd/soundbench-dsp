@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Max/MSP
+*.maxpreferences
+*.maxhist
+
+# Build output
+build/
+export/
+
+# IDE
+.vscode/
+*.code-workspace

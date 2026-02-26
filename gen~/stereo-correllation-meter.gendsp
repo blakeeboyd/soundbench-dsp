@@ -1,0 +1,65 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- Stereo Correlation Meter ---\n// in 1: left\n// in 2: right\n// out 1: correlation value (-1 to +1)\n// Smoothed measurement over ~50ms window\n\nParam smooth_ms(50, min=10, max=200);\n\nHistory sum_lr(0);\nHistory sum_ll(0);\nHistory sum_rr(0);\n\nL = in1;\nR = in2;\n\n// Smoothing coefficient\ncoeff = exp(-1 / (smooth_ms * 0.001 * samplerate));\n\n// Smoothed running sums\nsum_lr = coeff * sum_lr + (1 - coeff) * (L * R);\nsum_ll = coeff * sum_ll + (1 - coeff) * (L * L);\nsum_rr = coeff * sum_rr + (1 - coeff) * (R * R);\n\n// Correlation = sumLR / sqrt(sumLL * sumRR)\ndenom = sqrt(max(sum_ll * sum_rr, 1e-12));\ncorrelation = sum_lr / denom;\n\nout1 = correlation;",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "code": "// --- Compressor ---\n// in 1: left input\n// in 2: right input\n// out 1: left output\n// out 2: right output\n// out 3: gain reduction in dB (for metering)\n\nParam threshold(-20, min=-60, max=0);      // dBFS\nParam ratio(2, min=1, max=20);             // Compression ratio\nParam attack_ms(10, min=0.1, max=100);\nParam release_ms(100, min=10, max=1000);\nParam knee_db(6, min=0, max=12);           // Soft knee width in dB\nParam makeup_db(0, min=0, max=24);         // Makeup gain in dB\nParam mix(1, min=0, max=1);               // Dry/wet\n\nHistory env(0);\nHistory gain_smooth(1);  // Smoothed gain (linear)\n\nL = in1;\nR = in2;\n\n// --- Sidechain: linked stereo peak detection ---\nsc_in = max(abs(L), abs(R));\n\n// --- Envelope follower ---\natt = exp(-1 / (attack_ms * 0.001 * samplerate));\nrel = exp(-1 / (release_ms * 0.001 * samplerate));\n\ncoeff = sc_in > env ? att : rel;\nenv = coeff * env + (1 - coeff) * sc_in;\nenv = fixdenorm(env);\n\n// --- Gain computer (in dB) ---\nenv_db = 20 * log10(max(env, 0.000001));\n\nknee_bottom = threshold - knee_db / 2;\nknee_top = threshold + knee_db / 2;\n\n// Compute gain reduction in dB\ngr_db = 0;\nif (env_db > knee_top) {\n    // Above knee: full ratio compression\n    gr_db = (env_db - threshold) * (1 - 1 / ratio);\n} else {\n    if (env_db > knee_bottom) {\n        // In the knee: gradual onset\n        knee_progress = (env_db - knee_bottom) / max(knee_db, 0.001);\n        eff_ratio = 1 + (ratio - 1) * knee_progress;\n        gr_db = (env_db - knee_bottom) * (1 - 1 / eff_ratio) * knee_progress / 2;\n    }\n    // else: below knee, gr_db stays 0\n}\n\n// Convert gain reduction to linear gain\ntarget_gain = pow(10, -gr_db / 20);\n\n// Smooth the gain to avoid zipper noise\n// Use a fast smoothing (~1ms)\ngain_coeff = exp(-1 / (0.001 * samplerate));\ngain_smooth = gain_coeff * gain_smooth + (1 - gain_coeff) * target_gain;\n\n// Apply makeup gain\nmakeup_lin = pow(10, makeup_db / 20);\ntotal_gain = gain_smooth * makeup_lin;\n\n// Apply with dry/wet mix\nout1 = L * total_gain * mix + L * (1 - mix);\nout2 = R * total_gain * mix + R * (1 - mix);\nout3 = -gr_db;  // Gain reduction amount (positive dB value)",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 2,
+                    "numoutlets": 3,
+                    "outlettype": [ "", "", "" ],
+                    "patching_rect": [ 50.0, 45.0, 745.0, 555.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 765.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}

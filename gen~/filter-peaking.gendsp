@@ -1,0 +1,75 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 1,
+            "revision": 0,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 59.0, 119.0, 1111.0, 578.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "id": "obj-6",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 50.0, 509.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            },
+            {
+                "box": {
+                    "code": "// --- Peaking EQ (Bell) ---\n// in 1: audio input\n// out 1: filtered audio\n// Uses Direct Form II Transposed\n\nParam freq(1000, min=20, max=20000);   // Center frequency Hz\nParam gain_db(0, min=-15, max=15);     // Gain in dB\nParam Q(1.0, min=0.1, max=10);        // Quality factor\n\n// State variables (Direct Form II Transposed)\nHistory s1(0);\nHistory s2(0);\n\n// Compute coefficients\nA = pow(10, gain_db / 40);\nomega = TWOPI * freq / samplerate;\nsin_w = sin(omega);\ncos_w = cos(omega);\nalpha = sin_w / (2 * Q);\n\nb0 = (1 + alpha * A) / (1 + alpha / A);\nb1 = (-2 * cos_w)     / (1 + alpha / A);\nb2 = (1 - alpha * A)  / (1 + alpha / A);\na1 = (-2 * cos_w)     / (1 + alpha / A);\na2 = (1 - alpha / A)  / (1 + alpha / A);\n\n// Process sample (Direct Form II Transposed)\nx = in1;\ny = b0 * x + s1;\ns1 = b1 * x - a1 * y + s2;\ns2 = b2 * x - a2 * y;\n\nout1 = fixdenorm(y);",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-5",
+                    "maxclass": "codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 48.0, 766.0, 445.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 50.0, 14.0, 28.0, 22.0 ],
+                    "text": "in 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 176.0, 418.0, 35.0, 22.0 ],
+                    "text": "out 1"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-6", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            }
+        ]
+    }
+}
