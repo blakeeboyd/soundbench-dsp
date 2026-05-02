@@ -2,7 +2,7 @@
 
 A library of production-ready DSP algorithms for Max/MSP, implemented as gen~ and RNBO patches. These are the building blocks of a mastering chain: EQ, compression, limiting, saturation, metering, stereo processing, and fade curves.
 
-Every patch is a standalone, functional module. Drop it into a `gen~` object and it works. The gen~ patches are designed to be composed into a complete mastering signal chain, and the RNBO versions can be exported as VST/AU plugins or embedded in web applications.
+Every patch is a standalone, functional module that will work when loaded with [gen~]. The gen~ patches are designed to be composed into a complete mastering signal chain, and the RNBO versions can be exported as VST/AU plugins or embedded in web applications.
 
 ## Signal Chain
 
